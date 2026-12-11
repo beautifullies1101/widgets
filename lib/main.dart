@@ -4,17 +4,29 @@ void main() {
   runApp(const MainApp());
 }
 
-// Список контактов
+// Список кофе
 List<String> items = [
-  "Jensen Huang",
-  "Elon Musk",
-  "Warren Buffett",
-  "Item 4",
-  "Item 5",
-  "Item 6",
-  "Item 7",
-  "Item 8",
+  "Americano",
+  "Cappucino",
+  "Matcha Tea",
+  "Green Tea",
+  "Vanilla Latte",
+  "Espresso",
+  "Mocha",
+  "Iced Coffee",
 ];
+List<String> descriptions = [
+  "Эспрессо с нежным молоком",
+  "Эспрессо с молочной пеной",
+  "Эспрессо, молоко и карамель",
+  "Классический чёрный кофе",
+  "Двойной эспрессо с молоком",
+  "Кофе с шоколадом и молоком",
+  "Холодный кофе длительного заваривания",
+  "Латте с ванильным сиропом",
+  ];
+  Цена
+  List<int> prices = [1600,1500,1900,1300,1700,1800,1600,1800,];
 
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
@@ -25,12 +37,9 @@ class MainApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(
-          title: const Text(
-            "SmartCastle",
-            style: TextStyle(color: Colors.white),
-          ),
+          title: const Text("Starbucks", style: TextStyle(color: Colors.white)),
           leading: const Icon(Icons.arrow_back, color: Colors.white),
-          backgroundColor: const Color.fromARGB(255, 26, 71, 150),
+          backgroundColor: const Color.fromARGB(255, 18, 65, 35),
           centerTitle: true,
           actions: const [
             Icon(Icons.search, color: Colors.white),
@@ -47,26 +56,25 @@ class MainApp extends StatelessWidget {
             return ListTile(
               title: Text(items[index], style: const TextStyle(fontSize: 16)),
 
-              subtitle: const Text(
-                "+7 999 999 99 99",
-                style: TextStyle(fontSize: 12),
+              subtitle:  Text(
+                 "${descriptions[index]}\n${prices[index]} ₸",
+                style: const TextStyle(fontSize: 12),
               ),
 
               leading: CircleAvatar(
-                backgroundColor: const Color.fromARGB(255, 26, 71, 150),
-                child: Text(
-                  items[index][0],
-                  style: const TextStyle(color: Colors.white),
+                backgroundColor: const Color.fromARGB(255, 18, 65, 35),
+                child: const Icon.coffee, color: Colors.white),
                 ),
               ),
 
               trailing: const Icon(
-                Icons.phone,
-                color: Color.fromARGB(255, 26, 71, 150),
+                Icons.shopping_cart,
+                color: Color.fromARGB(255, 18, 65, 35),
               ),
 
               onTap: () {
-                print("Выбран контакт: ${items[index]}");
+                print("Выбран кофе: ${items[index]}");
+                print("Цена: ${prices[index]} ₸"
               },
             );
           },
@@ -78,10 +86,10 @@ class MainApp extends StatelessWidget {
 
         floatingActionButton: FloatingActionButton(
           onPressed: () {
-            print("Нажата кнопка звонка");
+            print("Нажата кнопка корзины");
           },
-          backgroundColor: const Color.fromARGB(255, 26, 71, 150),
-          child: const Icon(Icons.phone, color: Colors.white),
+          backgroundColor: const Color.fromARGB(255, 18, 65, 35),
+          child: const Icon(Icons.shopping_cart, color: Colors.white),
         ),
       ),
     );
